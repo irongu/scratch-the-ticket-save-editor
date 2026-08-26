@@ -96,7 +96,7 @@ The editor searches for property name strings in the binary data, then reads/wri
 ## Files
 
 ```
-scratch-ticket-save-editor/
+scratch-the-ticket-save-editor/
 ├── save_editor_gui.py    # GUI version (main, recommended)
 ├── save_editor.py        # CLI version (alternative)
 ├── run_editor.bat        # Launch script for GUI

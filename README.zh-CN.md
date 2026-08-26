@@ -96,7 +96,7 @@ C:\Users\<你的用户名>\AppData\Local\LotteryTicket\Saved\SaveGames\
 ## 文件结构
 
 ```
-scratch-ticket-save-editor/
+scratch-the-ticket-save-editor/
 ├── save_editor_gui.py    # GUI 版本（主程序，推荐使用）
 ├── save_editor.py        # 命令行版本（备选）
 ├── run_editor.bat        # GUI 启动脚本
