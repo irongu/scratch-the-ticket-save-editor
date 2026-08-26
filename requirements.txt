@@ -1,0 +1,6 @@
+# Scratch Ticket Save Editor — No third-party dependencies.
+# This project uses only the Python standard library:
+#   struct, os, sys, shutil, datetime, tkinter
+#
+# Python 3.8+ with tkinter is all you need.
+# (tkinter is bundled with standard Python installs on Windows.)

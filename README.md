@@ -1,10 +1,12 @@
 # Scratch Ticket Save Editor
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 A save game editor for **Scratch Ticket** (Steam App ID: 289544), an Unreal Engine 5.7 lottery ticket simulation game.
 
 ## Features
 
-- **💰 Modify Balance** — Edit your current money directly
+- **💰 Modify Balance** — Edit your current money directly, with quick-set buttons (1B / 10B / 100B)
 - **🏗️ Building Counts** — Set the purchase count for all 9 building types (Spy, Bakery, Hacker, Mayor, Solar, Sputnik, SpaceShip, Planets, Apartment)
 - **🎮 Items & Upgrades** — Toggle 12 items/upgrades (Bottle, Microscope, Flashlight, EtherCoin, Bitcon, WoodStand, UFO Button, LED Panel, Upgraded Receiver, Medium/Elite Printer, Extra Liquid)
 - **🖨️ Printer Switching** — Switch between Basic / Medium / Elite printers
@@ -12,45 +14,36 @@ A save game editor for **Scratch Ticket** (Steam App ID: 289544), an Unreal Engi
 - **⚙️ Settings** — Adjust volume and zoom-to-monitor preference
 - **🔒 Auto-Backup** — Every save creates a timestamped `.bak` backup file
 
-## Screenshots
-
-The GUI has 4 tabs:
-
-| Tab | Description |
-|-----|-------------|
-| Items & Upgrades | Money balance, 12 item toggles, bottle liquid volume, printer type |
-| Buildings | 9 building types with per-type count editing and batch set |
-| Statistics | 8 integer stats + 1 double stat |
-| Settings | Volume slider + zoom toggle |
-
 ## Requirements
 
 - **Python 3.8+** with `tkinter` (included in standard Python installs on Windows)
 - **Windows** (the game is Windows-only)
-- The game **Scratch Ticket** must be installed and played at least once (to generate save files)
+- The game **Scratch Ticket** installed and played at least once
+
+> No third-party packages required — uses only the Python standard library.
 
 ## Quick Start
 
-1. Download or clone this repository
-2. Double-click `run_editor.bat`
+1. Download the latest release ZIP from the [Releases page](../../releases)
+2. Extract anywhere on your computer
+3. Double-click `run_editor.bat`
    - Or run manually: `py -3 save_editor_gui.py`
-3. Edit values in the GUI
-4. Click **Save This Tab** or **Save All**
+4. Edit values in the GUI, then click **Save This Tab** or **Save All**
 5. Launch the game
 
 ## Save File Location
-
-All save files are located at:
 
 ```
 %LOCALAPPDATA%\LotteryTicket\Saved\SaveGames\
 ```
 
-Which expands to something like:
+Which expands to:
 
 ```
 C:\Users\<YourUsername>\AppData\Local\LotteryTicket\Saved\SaveGames\
 ```
+
+This follows Unreal Engine's default `USaveGame` convention: `<LOCALAPPDATA>\<ProjectName>\Saved\SaveGames\`.
 
 ### Save Files Overview
 
@@ -64,43 +57,52 @@ C:\Users\<YourUsername>\AppData\Local\LotteryTicket\Saved\SaveGames\
 | `SortArrowSlot.sav` | UI sort hint state |
 | `Analitycs_Release.sav` | Achievement milestone flags |
 
+## GUI Overview
+
+| Tab | Description |
+|-----|-------------|
+| Items & Upgrades | Money balance, 12 item toggles, bottle liquid volume, printer type |
+| Buildings | 9 building types with per-type count editing and batch set |
+| Statistics | 8 integer stats + 1 double stat |
+| Settings | Volume slider + zoom toggle |
+
 ## Technical Details
 
-The save files use Unreal Engine's **GVAS** (Global Visual Access System) binary format. Each property is stored as:
+The save files use Unreal Engine's **GVAS** binary format. Each property is stored as:
 
 ```
 [FString PropertyName] [FString PropertyType] [int32 ArrayIndex] [int32 Size] [1 byte indicator] [value bytes]
 ```
 
-Property type layouts:
-
 | Type | Layout |
 |------|--------|
-| `BoolProperty` | Value byte directly at offset (0x00=False, 0x10=True) |
-| `IntProperty` | 1 indicator byte + 4-byte int32 (little-endian) |
-| `DoubleProperty` | 1 indicator byte + 8-byte float64 (little-endian) |
+| `BoolProperty` | Value byte at offset (0x00=False, 0x10=True) |
+| `IntProperty` | 1 indicator byte + 4-byte int32 (LE) |
+| `DoubleProperty` | 1 indicator byte + 8-byte float64 (LE) |
 | `ObjectProperty` | 1 indicator byte + FString (object path) |
 | `ArrayProperty` | Inner type FString + count + array data |
 | `MapProperty` | Key/Value type FStrings + count + map entries |
 | `StructProperty` | Struct type FString + GUID + struct data |
 
-The editor works by searching for property name strings in the binary data, then reading/writing values at the calculated offsets — no full GVAS deserialization needed.
+The editor searches for property name strings in the binary data, then reads/writes values at calculated offsets — no full GVAS deserialization needed.
 
 ## ⚠️ Important Notes
 
-1. **Close the game before editing** — The game overwrites save files on exit, which would destroy your changes.
-2. **Disable Steam Cloud** — Right-click the game in Steam → Properties → General → uncheck "Keep games saves in the Steam Cloud". Otherwise Steam may overwrite your local saves with the cloud version on launch.
-3. **Backups are automatic** — Each save operation creates a `.bak_YYYYMMDD_HHMMSS` file. You can restore by renaming a backup back to the original filename.
-4. **Use at your own risk** — Editing save files is not officially supported. If something breaks, restore from a backup.
+1. **Close the game before editing** — The game overwrites save files on exit
+2. **Disable Steam Cloud** — Steam → Right-click game → Properties → General → uncheck "Keep games saves in the Steam Cloud"
+3. **Backups are automatic** — Each save creates a `.bak_YYYYMMDD_HHMMSS` file
+4. **Use at your own risk** — Editing save files is not officially supported
 
 ## Files
 
 ```
-scratch-ticket-editor/
+scratch-ticket-save-editor/
 ├── save_editor_gui.py    # GUI version (main, recommended)
 ├── save_editor.py        # CLI version (alternative)
 ├── run_editor.bat        # Launch script for GUI
-├── README.md             # This file
+├── requirements.txt      # No third-party deps (informational)
+├── README.md             # English documentation
+├── README.zh-CN.md       # Chinese documentation
 └── .gitignore
 ```
 
