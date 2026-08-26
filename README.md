@@ -24,12 +24,20 @@ A save game editor for **Scratch the Ticket** (Steam App ID: 4626940), an Unreal
 
 ## Quick Start
 
-1. Download the latest release ZIP from the [Releases page](../../releases)
-2. Extract anywhere on your computer
-3. Double-click `run_editor.bat`
+### Option A: Standalone EXE (no Python needed)
+
+1. Download `ScratchTheTicketSaveEditor.exe` from the [Releases page](../../releases)
+2. Double-click the EXE
+3. Edit values in the GUI, then click **Save This Tab** or **Save All**
+4. Launch the game
+
+### Option B: From Source (requires Python 3.8+)
+
+1. Download `source-code-v1.0.0.zip` from the [Releases page](../../releases) and extract, OR clone this repo
+2. Double-click `run_editor.bat`
    - Or run manually: `py -3 save_editor_gui.py`
-4. Edit values in the GUI, then click **Save This Tab** or **Save All**
-5. Launch the game
+3. Edit values in the GUI, then click **Save This Tab** or **Save All**
+4. Launch the game
 
 ## Save File Location
 

@@ -24,12 +24,20 @@
 
 ## 快速开始
 
-1. 从 [Releases 发布页](../../releases) 下载最新的 ZIP 压缩包
-2. 解压到任意位置
-3. 双击 `run_editor.bat`
+### 方式一：独立 EXE（无需安装 Python）
+
+1. 从 [Releases 发布页](../../releases) 下载 `ScratchTheTicketSaveEditor.exe`
+2. 双击运行 EXE
+3. 在界面中修改数值，点击 **Save This Tab** 或 **Save All**
+4. 启动游戏
+
+### 方式二：从源码运行（需要 Python 3.8+）
+
+1. 从 [Releases 发布页](../../releases) 下载 `source-code-v1.0.0.zip` 并解压，或直接克隆本仓库
+2. 双击 `run_editor.bat`
    - 或手动运行：`py -3 save_editor_gui.py`
-4. 在界面中修改数值，点击 **Save This Tab** 或 **Save All**
-5. 启动游戏
+3. 在界面中修改数值，点击 **Save This Tab** 或 **Save All**
+4. 启动游戏
 
 ## 存档位置
 
