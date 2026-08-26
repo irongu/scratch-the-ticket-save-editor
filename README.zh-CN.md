@@ -1,8 +1,8 @@
-# Scratch Ticket 存档修改器
+# Scratch the Ticket 存档修改器
 
 [English](README.md) | [中文](README.zh-CN.md)
 
-**Scratch Ticket**（Steam App ID: 289544）的存档修改器，一款基于虚幻引擎 5.7 的彩票模拟游戏。
+**Scratch the Ticket**（Steam App ID: 4626940）的存档修改器，一款基于虚幻引擎 5.7 的第一人称增量赌博模拟游戏。
 
 ## 功能
 
@@ -18,7 +18,7 @@
 
 - **Python 3.8+**，需包含 `tkinter`（Windows 标准 Python 安装已自带）
 - **Windows 系统**（游戏仅支持 Windows）
-- 已安装 **Scratch Ticket** 且至少运行过一次（以生成存档文件）
+- 已安装 **Scratch the Ticket** 且至少运行过一次（以生成存档文件）
 
 > 无需安装任何第三方依赖 —— 仅使用 Python 标准库。
 
@@ -108,4 +108,4 @@ scratch-the-ticket-save-editor/
 
 ## 许可声明
 
-本项目仅供学习交流目的。游戏 **Scratch Ticket** 及所有相关资产归其各自所有者所有。
+本项目仅供学习交流目的。游戏 **Scratch the Ticket** 及所有相关资产归其各自所有者所有。

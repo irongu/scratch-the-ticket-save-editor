@@ -1,7 +1,7 @@
 r"""
-Scratch Ticket (Steam App ID: 289544) Save Game Editor - GUI Version
-=====================================================================
-Game: Scratch Ticket (Unreal Engine 5.7)
+Scratch the Ticket (Steam App ID: 4626940) Save Game Editor - GUI Version
+==========================================================================
+Game: Scratch the Ticket (Unreal Engine 5.7)
 Save format: GVAS (UE5 SaveGame binary format)
 Save location: %LOCALAPPDATA%\LotteryTicket\Saved\SaveGames\
 """
@@ -202,9 +202,11 @@ MAIN_BOOL_PROPS = [
 ]
 
 PRINTERS = {
-    'Basic':  '/Game/Logic/TicketPrinters/BP_BaseTicketPrinter.BP_BaseTicketPrinter_C',
-    'Medium': '/Game/Logic/TicketPrinters/BP_MediumPrinter.BP_MediumPrinter_C',
+    # Only Elite printer path is verified from save file data.
+    # Medium and Basic paths are inferred from the naming pattern and may not be correct.
     'Elite':  '/Game/Logic/TicketPrinters/BP_ElitePrinter.BP_ElitePrinter_C',
+    'Medium': '/Game/Logic/TicketPrinters/BP_MediumPrinter.BP_MediumPrinter_C',
+    'Basic':  '/Game/Logic/TicketPrinters/BP_BaseTicketPrinter.BP_BaseTicketPrinter_C',
 }
 
 STAT_INT_PROPS = [
@@ -248,7 +250,7 @@ def save_file(path, data):
 class SaveEditorApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Scratch Ticket Save Editor")
+        self.root.title("Scratch the Ticket Save Editor")
         self.root.geometry("720x680")
         self.root.resizable(True, True)
 

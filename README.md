@@ -1,8 +1,8 @@
-# Scratch Ticket Save Editor
+# Scratch the Ticket Save Editor
 
 [English](README.md) | [中文](README.zh-CN.md)
 
-A save game editor for **Scratch Ticket** (Steam App ID: 289544), an Unreal Engine 5.7 lottery ticket simulation game.
+A save game editor for **Scratch the Ticket** (Steam App ID: 4626940), an Unreal Engine 5.7 first-person incremental gambling sim.
 
 ## Features
 
@@ -18,7 +18,7 @@ A save game editor for **Scratch Ticket** (Steam App ID: 289544), an Unreal Engi
 
 - **Python 3.8+** with `tkinter` (included in standard Python installs on Windows)
 - **Windows** (the game is Windows-only)
-- The game **Scratch Ticket** installed and played at least once
+- The game **Scratch the Ticket** installed and played at least once
 
 > No third-party packages required — uses only the Python standard library.
 
@@ -108,4 +108,4 @@ scratch-the-ticket-save-editor/
 
 ## License
 
-This project is for educational purposes only. The game **Scratch Ticket** and all related assets belong to their respective owners.
+This project is for educational purposes only. The game **Scratch the Ticket** and all related assets belong to their respective owners.

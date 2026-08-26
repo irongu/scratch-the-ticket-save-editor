@@ -1,4 +1,4 @@
-# Scratch Ticket Save Editor — No third-party dependencies.
+# Scratch the Ticket Save Editor — No third-party dependencies.
 # This project uses only the Python standard library:
 #   struct, os, sys, shutil, datetime, tkinter
 #

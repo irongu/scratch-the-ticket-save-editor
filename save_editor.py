@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 r"""
-Scratch Ticket (Steam App ID: 289544) Save Game Editor
-=======================================================
-Game: Scratch Ticket (Unreal Engine 5.7)
+Scratch the Ticket (Steam App ID: 4626940) Save Game Editor
+============================================================
+Game: Scratch the Ticket (Unreal Engine 5.7)
 Save format: GVAS (UE5 SaveGame binary format)
 
 Save location: %LOCALAPPDATA%\LotteryTicket\Saved\SaveGames\
@@ -423,8 +423,8 @@ def edit_settings_save():
 def main():
     print()
     print("=" * 60)
-    print(" Scratch Ticket Save Game Editor")
-    print(" Steam App ID: 289544 | UE5.7 GVAS Format")
+    print(" Scratch the Ticket Save Game Editor")
+    print(" Steam App ID: 4626940 | UE5.7 GVAS Format")
     print(f" Save Directory: {SAVE_DIR}")
     print("=" * 60)
 
